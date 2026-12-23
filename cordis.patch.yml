@@ -1,0 +1,39 @@
+- insert:
+    - id: dsh-chat
+      name: '@local/dsh-chat'
+      config:
+        systemPrompt: ''
+        diagLog: 'D:/dsh-chat/_scratch/client-error.log'
+        currency: '¥'
+        # 联网回合的思考语言：带 web 工具时模型默认会用英文思考，所以每一轮都会在工具提示
+        # 开头和结尾固定放同一句「思考过程必须使用与用户输入相同的语言」（并点名中/英/日文），
+        # 由模型读本轮消息自己决定，不做语言检测、也没有按语言分支的配置。
+        # 每 100 万 token 的单价；插件内已带 deepseek-flash / deepseek-v4-pro 的参考值。
+        # input 与 output 必填，cacheRead / cacheWrite 省略时按 input 价计；
+        # 对话累计消耗按实际发生的全部模型调用统计（含联网各步、重试、旧版本和标题）。
+        # 需要覆盖或追加模型时在这里写，键可以用模型 id，也可以用 'provider/model'。
+        # prices:
+        #   deepseek-v4-pro:
+        #     input: 4
+        #     cacheRead: 1
+        #     output: 16
+        #
+        # 联网搜索：打开「联网搜索」后，模型自己决定要不要搜、搜几次、读哪些网页。
+        # 这里只是安全边界，不是检索条数或轮次的上限。下面写的是默认值，可按需覆盖：
+        # search:
+        #   # 一次回复里最多调用模型几次（含最后不带工具的那次），防止无限循环。
+        #   maxSteps: 6
+        #   # 一次 web_search 最多带几个检索词。
+        #   maxQueries: 4
+        #   # 一条回复最多尝试读取几个网页（失败的尝试也计数）。
+        #   maxFetches: 8
+        #   # 一次检索结果最多交给模型多少字符（不按条数截断）。
+        #   resultChars: 12000
+        #   # 一个网页正文最多保留多少字符。
+        #   pageChars: 4000
+        #   # 整条回复的工具结果总字符上限。
+        #   totalToolChars: 40000
+        #   # 单次检索或读网页的超时（毫秒）。
+        #   timeoutMs: 60000
+        #   # 模型流超过多少毫秒没有新内容时视为停滞并重试。
+        #   streamIdleMs: 90000

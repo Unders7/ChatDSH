@@ -1,0 +1,58 @@
+{
+  "name": "@local/dsh-chat",
+  "version": "1.22.0",
+  "private": true,
+  "description": "Plain DeepSeek-web-style chat inside the DSH client: no tools, no skills, no agent context",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "search.js",
+    "dsml.js",
+    "client.js",
+    "client.src.js",
+    "diagram.js",
+    "build.mjs",
+    "build-vendor.mjs",
+    "vendor-entry.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node dsml-test.mjs && node dsml-integration-test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "devDependencies": {
+    "@openuidev/react-headless": "0.20.2",
+    "@openuidev/react-lang": "1.2.0",
+    "@openuidev/react-ui": "0.20.2",
+    "esbuild": "^0.25.0",
+    "highlight.js": "10.7.3",
+    "katex": "0.16.47",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "zod": "^4.6.7",
+    "zustand": "^4.5.5"
+  }
+}

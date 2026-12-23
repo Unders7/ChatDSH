@@ -1,0 +1,3 @@
+# Store and check out text with LF on every platform: the sources mix CRLF
+# (index.js, search.js) and LF (client.src.js, cordis.patch.yml) today.
+* text=auto eol=lf
