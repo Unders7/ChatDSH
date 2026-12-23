@@ -3,6 +3,7 @@
   "version": "1.22.0",
   "private": true,
   "description": "Plain DeepSeek-web-style chat inside the DSH client: no tools, no skills, no agent context",
+  "license": "LicenseRef-MITNC-1.0",
   "type": "module",
   "exports": {
     ".": "./index.js",
