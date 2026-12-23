@@ -3,7 +3,7 @@ node_modules/
 
 # Generated esbuild intermediates
 #   vendor.bundle.cjs   <- node build-vendor.mjs
-#   probe-official.cjs  <- node build-probe.mjs
+#   probe-official.cjs  <- node tools/build-probe.mjs
 vendor.bundle.cjs
 probe-official.cjs
 

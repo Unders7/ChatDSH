@@ -2,7 +2,7 @@ const fs = require('node:fs')
 const vm = require('node:vm')
 const path = require('node:path')
 const { createRequire } = require('node:module')
-const req = createRequire(path.join(__dirname, 'package.json'))
+const req = createRequire(path.join(__dirname, '..', 'package.json'))
 
 function load(file) {
   const document = {
@@ -33,8 +33,8 @@ function load(file) {
   return sandbox.module.exports
 }
 
-const current = load(path.join(__dirname, 'vendor.bundle.cjs'))
-const official = load(path.join(__dirname, 'probe-official.cjs'))
+const current = load(path.join(__dirname, '..', 'vendor.bundle.cjs'))
+const official = load(path.join(__dirname, '..', 'probe-official.cjs'))
 const opts = { inlineMode: true, additionalRules: [] }
 const a = current.openuiLibrary.prompt(opts)
 const b = official.officialPrompt

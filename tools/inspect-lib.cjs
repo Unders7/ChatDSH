@@ -3,7 +3,7 @@ const vm = require('node:vm')
 const path = require('node:path')
 const { createRequire } = require('node:module')
 
-const nodeRequire = createRequire(path.join(__dirname, 'package.json'))
+const nodeRequire = createRequire(path.join(__dirname, '..', 'package.json'))
 const document = {
   createElement: () => ({ style: {}, setAttribute() {}, appendChild() {}, addEventListener() {} }),
   head: { appendChild() {} },
@@ -38,7 +38,7 @@ sandbox.module = { exports: {} }
 sandbox.exports = sandbox.module.exports
 sandbox.require = nodeRequire
 vm.createContext(sandbox)
-const code = fs.readFileSync(path.join(__dirname, 'vendor.bundle.cjs'), 'utf8')
+const code = fs.readFileSync(path.join(__dirname, '..', 'vendor.bundle.cjs'), 'utf8')
 vm.runInContext(code, sandbox, { filename: 'vendor.bundle.cjs' })
 const openui = sandbox.module ? sandbox.module.exports : undefined
 console.log('module?', typeof openui, openui && Object.keys(openui).slice(0, 20))

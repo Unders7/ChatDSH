@@ -1,5 +1,5 @@
-﻿global.document = { createElement: () => ({ style: {} }), querySelector: () => null, head: { appendChild() {} }, body: { appendChild() {} } }
-const OPENUI = require('./vendor.bundle.cjs')
+global.document = { createElement: () => ({ style: {} }), querySelector: () => null, head: { appendChild() {} }, body: { appendChild() {} } }
+const OPENUI = require('../vendor.bundle.cjs')
 const base = OPENUI.openuiPromptOptions
 const prompt = OPENUI.openuiLibrary.prompt({
   ...base,

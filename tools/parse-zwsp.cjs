@@ -2,7 +2,7 @@ const fs = require('node:fs')
 const vm = require('node:vm')
 const path = require('node:path')
 const { createRequire } = require('node:module')
-const req = createRequire(path.join(__dirname, 'package.json'))
+const req = createRequire(path.join(__dirname, '..', 'package.json'))
 const { createParser } = require('@openuidev/lang-core')
 
 const document = {
@@ -29,7 +29,7 @@ sandbox.module = { exports: {} }
 sandbox.exports = sandbox.module.exports
 sandbox.require = req
 vm.createContext(sandbox)
-vm.runInContext(fs.readFileSync(path.join(__dirname, 'vendor.bundle.cjs'), 'utf8'), sandbox)
+vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'vendor.bundle.cjs'), 'utf8'), sandbox)
 const lib = sandbox.module.exports.openuiLibrary
 const schema = lib.toJSONSchema()
 const parser = createParser(schema, lib.root)
