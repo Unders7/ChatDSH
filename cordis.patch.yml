@@ -3,7 +3,6 @@
       name: '@local/dsh-chat'
       config:
         systemPrompt: ''
-        diagLog: 'D:/dsh-chat/_scratch/client-error.log'
         currency: '¥'
         # 联网回合的思考语言：带 web 工具时模型默认会用英文思考，所以每一轮都会在工具提示
         # 开头和结尾固定放同一句「思考过程必须使用与用户输入相同的语言」（并点名中/英/日文），
