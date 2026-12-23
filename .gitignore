@@ -1,11 +1,9 @@
 # Installed dependencies (restore with `npm install`)
 node_modules/
 
-# Generated esbuild intermediates
+# Generated esbuild intermediate
 #   vendor.bundle.cjs   <- node build-vendor.mjs
-#   probe-official.cjs  <- node tools/build-probe.mjs
 vendor.bundle.cjs
-probe-official.cjs
 
 # Local noise
 *.log
