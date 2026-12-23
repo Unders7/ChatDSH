@@ -24,7 +24,7 @@ const args = [
   '--external:react-native',
   '--external:@modelcontextprotocol/sdk',
   '--define:process.env.NODE_ENV="production"',
-  '--legal-comments=none',
+  '--legal-comments=eof',
   '--outfile=vendor.bundle.cjs',
 ]
 const result = spawnSync('node_modules/@esbuild/win32-x64/esbuild.exe', args, { stdio: 'inherit' })

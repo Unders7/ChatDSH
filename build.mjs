@@ -53,7 +53,7 @@ async function buildVendor() {
     platform: 'browser',
     target: 'es2022',
     minify: true,
-    legalComments: 'none',
+    legalComments: 'eof',
     // React and React DOM are supplied by the host's `@deepseek-ai/dsh-client-ui-react`
     // row. Bundling either one here mixes React versions: the host is React 19, and a
     // bundled React DOM 18 reads `ReactCurrentBatchConfig`, which React 19 no longer
