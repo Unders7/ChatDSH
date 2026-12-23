@@ -5,9 +5,33 @@
  * over pipes — blocked under the confined sandbox. Running the binary with
  * `stdio: 'inherit'` needs no pipes, so this is the offline equivalent:
  *
- *     node scripts/build-vendor.mjs && node build.mjs --assemble
+ *     node build-vendor.mjs && node build.mjs --assemble
+ *
+ * Run it from the package root: the entry and the output are relative to it.
  */
 import { spawnSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = dirname(fileURLToPath(import.meta.url))
+
+/**
+ * The esbuild binary the esbuild package installs for this platform and
+ * architecture, or null when that optional dependency is not installed.
+ * @returns the binary's path, or null.
+ */
+function esbuildBinary() {
+  const name = process.platform === 'win32' ? 'esbuild.exe' : 'esbuild'
+  const binary = join(root, 'node_modules', '@esbuild', `${process.platform}-${process.arch}`, name)
+  return existsSync(binary) ? binary : null
+}
+
+const binary = esbuildBinary()
+if (binary === null) {
+  console.error(`No esbuild binary for ${process.platform}-${process.arch} under node_modules/@esbuild; run npm install.`)
+  process.exit(1)
+}
 
 const args = [
   'vendor-entry.js',
@@ -27,5 +51,5 @@ const args = [
   '--legal-comments=eof',
   '--outfile=vendor.bundle.cjs',
 ]
-const result = spawnSync('node_modules/@esbuild/win32-x64/esbuild.exe', args, { stdio: 'inherit' })
+const result = spawnSync(binary, args, { stdio: 'inherit' })
 process.exit(result.status ?? 1)
