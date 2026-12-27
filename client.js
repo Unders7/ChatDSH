@@ -10387,9 +10387,12 @@ html[data-windows-titlebar] .dsh-chat-rail-brand { height: 40px; }
 html[data-windows-titlebar] .dsh-chat-brand { padding: 0 0 0 8px; }
 html[data-windows-titlebar] .dsh-chat-brand-identity { transform: translateY(1px); }
 html[data-windows-titlebar] .dsh-chat-brand-mark { transform: translateX(1px); }
-/* macOS keeps the lockup where it sat before the row was restructured: the
-   row's own 8px top padding, now carried by the button. */
-html[data-platform='darwin'] .dsh-chat-brand { padding: 16px 0 8px 8px; }
+/* On macOS the Chat column becomes the window's left edge when the Agent
+   sidebar collapses, so it must reserve the native titlebar area. Mirror the
+   shell sidebar's geometry: a 40px top strip, then the 60px logo row with
+   its 8px top padding, putting the lockup at y=58 below the traffic lights.
+   Windows keeps its own titlebar rules above; this selector is macOS-only. */
+html[data-platform='darwin'] .dsh-chat-history-content { padding-top: 40px; }
 .dsh-chat-head-tools { margin-left: auto; display: flex; align-items: center; gap: 8px; min-width: 0; }
 .dsh-chat-model-note {
   display: inline-flex; align-items: center; gap: 8px; max-width: 340px;
@@ -10435,7 +10438,8 @@ html[data-platform='darwin'] .dsh-chat-brand { padding: 16px 0 8px 8px; }
 /* Under the Windows titlebar the shell keeps 6px between its logo row and the
    New Session row; the mode switch takes that gap here, so it starts where the
    Agent column's row starts and New chat lands level with New Session. */
-html[data-windows-titlebar] .dsh-chat-history-content > .dsh-chat-modes { margin-top: 6px; }
+html[data-windows-titlebar] .dsh-chat-history-content > .dsh-chat-modes,
+html[data-platform='darwin'] .dsh-chat-history-content > .dsh-chat-modes { margin-top: 6px; }
 /* The splitter is a zero-width flex item on the column border, so it rides the
    rendered width — including a conceded one — without position math. ::before is
    the 8px hit strip straddling the border; ::after is the 2px line that only

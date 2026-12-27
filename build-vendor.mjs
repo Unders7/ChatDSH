@@ -22,9 +22,13 @@ const root = dirname(fileURLToPath(import.meta.url))
  * @returns the binary's path, or null.
  */
 function esbuildBinary() {
-  const name = process.platform === 'win32' ? 'esbuild.exe' : 'esbuild'
-  const binary = join(root, 'node_modules', '@esbuild', `${process.platform}-${process.arch}`, name)
-  return existsSync(binary) ? binary : null
+  const directory = join(root, 'node_modules', '@esbuild', `${process.platform}-${process.arch}`)
+  // The Windows package puts esbuild.exe at its root; the Unix packages put
+  // the executable under bin/. Accept both layouts so the script is portable.
+  const candidates = process.platform === 'win32'
+    ? [join(directory, 'esbuild.exe')]
+    : [join(directory, 'bin', 'esbuild'), join(directory, 'esbuild')]
+  return candidates.find(candidate => existsSync(candidate)) ?? null
 }
 
 const binary = esbuildBinary()
