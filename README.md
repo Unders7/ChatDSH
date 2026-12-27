@@ -1,6 +1,39 @@
-# @local/dsh-chat
+# ChatDSH
 
-A DeepSeek-web-style **Chat** page inside the DSH client, side by side with Agent conversations.
+**ChatDSH** (package name `dshbetterchat`) adds a DeepSeek-web-style **Chat** page to the DeepSeek Harness (DSH) client, side by side with Agent conversations. It is an independent, unofficial plugin.
+
+> **Unofficial project.** ChatDSH is not affiliated with, endorsed by, or sponsored by DeepSeek. The DeepSeek name and whale mark belong to their owner; the brand artwork appears here only to keep the Chat page visually consistent with the DSH client.
+
+## Requirements
+
+- DeepSeek Harness `^0.3.0-rc.4 || ^0.4.0-rc.1`, as declared in `engines.dsh` (developed and tested against DSH 0.4.0-rc.1).
+- A model provider configured in DSH under **Settings → Models**. Chat uses the same model catalog as Agent.
+- Optional: a web search provider configured under **Settings → Plugins → Web search and fetch** if you want web search.
+
+Installing the prebuilt plugin needs no build step and no extra runtime dependencies. Building from source needs Node.js 18 or newer.
+
+## Install from GitHub
+
+1. In DSH, open **Plugins → Add plugin → Install a third-party plugin**.
+2. Enter `github:Unders7/ChatDSH` (or the repository address `https://github.com/Unders7/ChatDSH`) and confirm. To pin this release, use `github:Unders7/ChatDSH#v1.22.0`.
+3. Open a new session. The sidebar now shows an **Agent | Chat** switch above New Session; choose **Chat**.
+
+The built `client.js` is committed, so the install does not run the source build. Install a newer spec the same way to update; Git installations are not updated automatically.
+
+### Install from a local checkout
+
+If you want to build or modify the plugin:
+
+```bash
+git clone https://github.com/Unders7/ChatDSH.git
+cd ChatDSH
+npm ci
+node build-vendor.mjs && node build.mjs --assemble
+```
+
+Then open **Plugins → Add plugin → Install a third-party plugin**, enter the absolute path of the checkout, and confirm. DSH links this directory into its profile, so keep it in place: moving or deleting it breaks the plugin. `node_modules` is only needed for rebuilding.
+
+## Features
 
 - **Entry** — a first-class **Agent / Chat** mode switch above New Session in the sidebar, and the same switch at the top of Chat's own left column. Chat is not one of the plugin panel icons and no longer sits with Plugins/Schedules. Selecting Chat opens the Chat main panel and collapses the Agent column; selecting Agent (or any Agent session) returns and restores the column to the state it had before Chat. Switching is the frame's own panel switch — no overlay, no second window, no session created.
 - **Layout** — Chat uses the same two-column shell as Agent: the left column carries the DeepSeek brand lockup, the mode switch, New session and the grouped history; the main column carries the conversation title, model picker, transcript and composer. The page therefore reads as another mode of the same app rather than a separate page.
@@ -28,12 +61,24 @@ A DeepSeek-web-style **Chat** page inside the DSH client, side by side with Agen
 
 Requests carry only the chat messages plus whatever the composer has enabled (a new chat starts with deep thinking at High and web search on). The plugin registers no tools or skills of its own.
 
+## Data and privacy
+
+- Conversation history, drafts, attachments, edit and regenerate versions, and display preferences (such as the Chat column layout and the Rich reply switch) are stored in the browser's `localStorage` under `dsh-chat.*` keys. The plugin does not copy them into DSH sessions or a project server; clearing site data or using another browser removes them.
+- Chat requests go from the DSH host to the model provider configured in DSH. With web search enabled, queries go to the web search provider configured in DSH, and the model may fetch pages over the network. API keys stay in DSH settings; the plugin neither sends them to the browser nor stores them. Attached text files are sent with the message to the selected model provider.
+- The plugin has no analytics or telemetry. Client error reports go to the DSH host log; if you set a `diagLog` path in the plugin configuration, they are also appended to that file.
+
+## License
+
+ChatDSH is **source-available**, not OSI open source, under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). Its MIT grant excludes the parties and uses defined in Section 2; the full terms are in [LICENSE](LICENSE). Copyright (c) 2026 unders7.
+
+The browser bundle includes third-party components under their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). React and React DOM come from the DSH host and are not bundled here.
+
 ## Building
 
 `client.js` is generated, not edited by hand: `client.src.js` is the plugin source, `vendor-entry.js` is the OpenUI renderer + component-library entry (the official chat library for new replies plus the general-purpose library for replies saved before the switch, each with `Accordion` replaced and the plugin's `Diagram` component added; it also exports KaTeX and highlight.js with 34 grammars for the plugin's own Markdown answers), `diagram.js` holds that component's layout and SVG drawing, and `build.mjs` inlines the vendored bundle, the library stylesheet and KaTeX's stylesheet (with its woff2 fonts as data URLs) into the single module the client loader expects. The vendored bundle is wrapped in a function, so it is compiled and evaluated the first time the Chat page opens rather than when the app starts.
 
 ```bash
-npm install
+npm ci
 npm run build          # node build.mjs
 ```
 

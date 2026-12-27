@@ -1,5 +1,5 @@
 /**
- * Client half of `@local/dsh-chat`.
+ * Client half of `dshbetterchat` (ChatDSH).
  *
  * One first-class main panel (`main` key `chat`) reached through a top-level
  * Agent / Chat mode switch (`sidebar.session.action`) rather than a plugin
@@ -13,7 +13,7 @@
  * Deep thinking, web search, and file attachments are explicit per-turn choices.
  */
 window.__ModuleLoader__.load({
-  id: '@local/dsh-chat',
+  id: 'dshbetterchat',
   factory(require) {
     const React = require('react')
     const { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } = React

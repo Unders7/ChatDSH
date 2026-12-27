@@ -1,6 +1,6 @@
 - insert:
     - id: dsh-chat
-      name: '@local/dsh-chat'
+      name: dshbetterchat
       config:
         systemPrompt: ''
         currency: '¥'

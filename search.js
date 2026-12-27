@@ -1,5 +1,5 @@
 /**
- * Model-driven web access for `@local/dsh-chat`.
+ * Model-driven web access for `dshbetterchat` (ChatDSH).
  *
  * The Chat panel is a plain chat: it sends no tools, skills, or agent context
  * by default. When the user turns on **Web search**, this module lends the model
@@ -19,7 +19,7 @@
  * stops a runaway loop after `maxSteps` model calls by asking for a final answer
  * without tools.
  *
- * @module @local/dsh-chat/search
+ * @module dshbetterchat/search
  */
 
 import { createDsmlGate } from './dsml.js'

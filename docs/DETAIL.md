@@ -1,4 +1,4 @@
-# Chat
+# ChatDSH
 
 **中文** · [English](#english)
 
@@ -104,7 +104,7 @@ DSH 本身不带文本模型的价目表（只有图片计价），所以花费�
 ```yaml
 - insert:
     - id: dsh-chat
-      name: '@local/dsh-chat'
+      name: dshbetterchat
       config:
         currency: '¥'
         prices:
@@ -129,7 +129,7 @@ DSH 本身不带文本模型的价目表（只有图片计价），所以花费�
 ```yaml
 - insert:
     - id: dsh-chat
-      name: '@local/dsh-chat'
+      name: dshbetterchat
       config:
         search:
           maxSteps: 6        # 一次回复最多几次模型调用（含最后不带工具的那次）

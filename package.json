@@ -1,9 +1,25 @@
 {
-  "name": "@local/dsh-chat",
+  "name": "dshbetterchat",
   "version": "1.22.0",
-  "private": true,
-  "description": "Plain DeepSeek-web-style chat inside the DSH client: no tools, no skills, no agent context",
+  "description": "ChatDSH: a plain DeepSeek-web-style chat inside the DSH client, with no tools, skills, or agent context",
   "license": "LicenseRef-MITNC-1.0",
+  "author": "unders7",
+  "homepage": "https://github.com/Unders7/ChatDSH#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Unders7/ChatDSH.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Unders7/ChatDSH/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "chat",
+    "plugin"
+  ],
   "type": "module",
   "engines": {
     "dsh": "^0.3.0-rc.4 || ^0.4.0-rc.1"

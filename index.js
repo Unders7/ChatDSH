@@ -1,5 +1,5 @@
 /**
- * Host half of `@local/dsh-chat`.
+ * Host half of `dshbetterchat` (ChatDSH).
  *
  * Serves the two authenticated same-origin routes the Chat panel calls:
  *

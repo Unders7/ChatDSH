@@ -1,5 +1,5 @@
 /**
- * Build the browser half of `@local/dsh-chat`.
+ * Build the browser half of `dshbetterchat` (ChatDSH).
  *
  * `client.src.js` is the hand-written plugin; it contains two markers that this
  * script replaces:

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Chat",
+    "title": "ChatDSH",
     "description": "A plain DeepSeek-web-style chat that is a peer mode of Agent, not a utility panel. The Agent / Chat switch sits above New Session and at the top of Chat's own left column; Chat uses the same two-column shell as Agent, with its own New chat button and grouped local history, and leaving it restores the Agent column. That left column resizes by dragging its border and collapses to give the conversation the full width. Replies stream straight from the configured model with no tools, skills, or agent context, and the composer can switch deep thinking on or off, pick a reasoning effort, opt into web search, or turn on Rich reply to draw the answer as OpenUI cards, tables, charts, diagrams and, when helpful, images. Conversation history stays local, reasoning is viewable, and the panel reports how much of the model's context window a conversation uses, together with the conversation's cumulative token consumption (web-search steps, retries, old versions and title calls included) and an estimated cost. A right-side turn rail gives every round its own tick, previews the question on hover and jumps to that turn on click. Editing a question keeps the old question and every reply after it as a switchable version under the question, and regenerating a reply keeps the previous answer as a switchable version under the answer, so the earlier exchange is never lost.",
     "detail": "docs/DETAIL.md"
   }
