@@ -64,6 +64,12 @@ ChatDSH（包名 `dshbetterchat`）是给 **DeepSeek Harness（DSH）** 做的�
 2. 输入 `github:Unders7/ChatDSH`（或仓库地址 `https://github.com/Unders7/ChatDSH`）并确认。要固定到本版本，使用 `github:Unders7/ChatDSH#v1.22.0`。
 3. 新开或刷新一个会话。侧边栏 New Session 上方会出现 **Agent | Chat** 切换，选择 **聊天** 即可进入。
 
+也可以用 DSH CLI 直接安装：
+
+```bash
+dsh plugin --profile web add github:Unders7/ChatDSH
+```
+
 仓库已经包含构建好的 `client.js`，安装时不会运行源码构建。更新时按同样的方式安装新的版本规格；通过 Git 安装的副本不会自动更新。
 
 ### 从本地仓库安装
@@ -117,6 +123,10 @@ npm test                                             # DSML 解析与集成测�
 ChatDSH 采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)，属于 **source-available**，不是 OSI 意义上的开源许可证：MIT 授权不适用于该许可证第 2 节定义的排除方和用途，完整条款以 [LICENSE](LICENSE) 为准。版权行为 `Copyright (c) 2026 unders7`。
 
 浏览器 bundle 中包含的第三方组件仍按各自许可证分发，完整清单和许可文本见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。React 和 React DOM 由 DSH 宿主提供，不包含在本仓库的 bundle 中。
+
+## 收录
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
 
 ---
 

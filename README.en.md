@@ -64,6 +64,12 @@ For detailed behaviour, configuration options and known limitations, see [docs/D
 2. Enter `github:Unders7/ChatDSH` (or the repository address `https://github.com/Unders7/ChatDSH`) and confirm. To pin this release, use `github:Unders7/ChatDSH#v1.22.0`.
 3. Open a new session or refresh. An **Agent | Chat** switch appears above New Session in the sidebar; choose **Chat**.
 
+Or install from the DSH command line:
+
+```bash
+dsh plugin --profile web add github:Unders7/ChatDSH
+```
+
 The repository already contains the built `client.js`, so installation does not run the source build. To update, install the newer spec the same way; a Git installation is not updated automatically.
 
 ### Install from a local checkout
@@ -117,6 +123,12 @@ For bugs and feature requests, please use [GitHub Issues](https://github.com/Und
 ChatDSH is **source-available**, not OSI open source, under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE): the MIT grant does not apply to the excluded parties and uses defined in Section 2. The full terms are in [LICENSE](LICENSE). Copyright (c) 2026 unders7.
 
 Third-party components in the browser bundle remain under their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the full list and license texts. React and React DOM come from the DSH host and are not included in this repository's bundle.
+
+## Directory listing
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information on that site.
 
 ---
 
