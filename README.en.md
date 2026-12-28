@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.0%20(source--available)-4D6BFE?style=flat-square" alt="License: MITNC-1.0 (source-available)"></a>
+  <a href="https://www.npmjs.com/package/dshbetterchat"><img src="https://img.shields.io/npm/v/dshbetterchat?style=flat-square&color=4D6BFE" alt="npm version"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/DSH-%5E0.3.0--rc.4%20%7C%7C%20%5E0.4.0--rc.1-4D6BFE?style=flat-square" alt="DSH: ^0.3.0-rc.4 || ^0.4.0-rc.1"></a>
   <a href="https://github.com/Unders7/ChatDSH/releases/tag/v1.22.0"><img src="https://img.shields.io/badge/version-v1.22.0-4D6BFE?style=flat-square" alt="Version v1.22.0"></a>
   <img src="https://img.shields.io/badge/unofficial-plugin-7C5CFF?style=flat-square" alt="Unofficial plugin">
@@ -56,7 +57,17 @@ For detailed behaviour, configuration options and known limitations, see [docs/D
 - DeepSeek Harness `^0.3.0-rc.4 || ^0.4.0-rc.1` (declared in `engines.dsh`; developed and tested against DSH 0.4.0-rc.1).
 - At least one model provider configured under **Settings → Models** in DSH.
 - Optional: a web search provider configured under **Settings → Plugins → Web search and fetch**, otherwise web search cannot return results.
-- Installing from GitHub needs no Node.js and no build step. Building from source needs Node.js 18 or newer.
+- Installing from npm or GitHub needs no Node.js and no build step. Building from source needs Node.js 18 or newer.
+
+### Install from npm (recommended)
+
+In DSH, open **Plugins → Add plugin → Install a third-party plugin**, enter `dshbetterchat`, and confirm. Or use the CLI:
+
+```bash
+dsh plugin --profile web add dshbetterchat
+```
+
+To pin this version: `dshbetterchat@1.22.0`.
 
 ### Install from GitHub
 

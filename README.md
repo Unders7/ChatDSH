@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.0%20(source--available)-4D6BFE?style=flat-square" alt="License: MITNC-1.0 (source-available)"></a>
+  <a href="https://www.npmjs.com/package/dshbetterchat"><img src="https://img.shields.io/npm/v/dshbetterchat?style=flat-square&color=4D6BFE" alt="npm version"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/DSH-%5E0.3.0--rc.4%20%7C%7C%20%5E0.4.0--rc.1-4D6BFE?style=flat-square" alt="DSH: ^0.3.0-rc.4 || ^0.4.0-rc.1"></a>
   <a href="https://github.com/Unders7/ChatDSH/releases/tag/v1.22.0"><img src="https://img.shields.io/badge/version-v1.22.0-4D6BFE?style=flat-square" alt="Version v1.22.0"></a>
   <img src="https://img.shields.io/badge/unofficial-plugin-7C5CFF?style=flat-square" alt="Unofficial plugin">
@@ -56,7 +57,17 @@ ChatDSH（包名 `dshbetterchat`）是给 **DeepSeek Harness（DSH）** 做的�
 - DeepSeek Harness `^0.3.0-rc.4 || ^0.4.0-rc.1`（写在 `engines.dsh` 中；当前按 DSH 0.4.0-rc.1 开发和测试）。
 - 在 DSH 的 **设置 → 模型** 里配置好至少一个模型提供商。
 - 可选：在 **设置 → 插件 → Web search and fetch** 里配置检索提供商，否则联网搜索无法返回结果。
-- 从 GitHub 安装不需要 Node.js 和构建步骤；从源码构建需要 Node.js 18 或更新版本。
+- 从 npm 或 GitHub 安装不需要 Node.js 和构建步骤；从源码构建需要 Node.js 18 或更新版本。
+
+### 从 npm 安装（推荐）
+
+在 DSH 中打开 **插件 → 添加插件 → 安装第三方插件**，输入 `dshbetterchat` 并确认；也可以使用 CLI：
+
+```bash
+dsh plugin --profile web add dshbetterchat
+```
+
+固定到本版本：`dshbetterchat@1.22.0`。
 
 ### 从 GitHub 安装
 
