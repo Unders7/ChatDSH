@@ -20,9 +20,9 @@ ChatDSH (package name `dshbetterchat`) is a chat plugin for **DeepSeek Harness (
 
 > **Unofficial project.** ChatDSH is not affiliated with, endorsed by, or sponsored by DeepSeek. The DeepSeek name and whale mark belong to their owner; the brand artwork appears here only to keep the Chat page visually consistent with the DSH client.
 
-![ChatDSH interface illustration](docs/assets/layout.svg)
+![ChatDSH interface screenshot](docs/assets/interface-en.png)
 
-*Figure 1: interface illustration (not a screenshot); the real UI follows the DSH theme and platform. ① Agent / Chat mode switch ② searchable local history with rename, pin and delete ③ model picker ④ deep-thinking effort ⑤ web search ⑥ Rich reply (OpenUI) ⑦ edit / regenerate with saved versions ⑧ turn navigation.*
+*Figure 1: actual interface screenshot (sample conversation data). The left column holds the Agent / Chat switch, local history and search; the main column shows the model picker, transcript, source list and the Deep thinking / Web search / Rich reply controls under the composer. The UI follows the DSH theme and platform.*
 
 [Features](#features) · [Install](#install) · [How it works and privacy](#how-it-works-and-privacy) · [Development and build](#development-and-build) · [License](#license)
 
@@ -37,9 +37,15 @@ ChatDSH (package name `dshbetterchat`) is a chat plugin for **DeepSeek Harness (
 - **Shared model configuration** — Chat reads the same model catalog as Agent, so one setup under **Settings → Models** serves both. Each conversation keeps its own thinking effort, web-search switch and Rich reply switch.
 - **Deep thinking** — a slider under the composer covers every level the model declares (Off, Low, High, Max for the bundled DeepSeek models). New chats start with it on at **High**. The reasoning block opens while the model thinks; folding it shows a one-line preview of the latest completed paragraph, and once the answer starts it folds to a header with the measured thinking time and can be reopened at any time.
 - **Web search** — on by default in a new chat and toggleable per conversation. With it on, the model decides whether to search, what to search for, and which pages to read through the `web_search` and `web_fetch` tools. Sources are deduplicated by URL and numbered consistently across the whole reply; a source list below the answer marks the sources actually referenced as **Cited**. Queries, the site being read and the source count update live.
-- **Rich reply (OpenUI)** — an opt-in switch beside Web search. With it on, the model answers with an OpenUI program and the official renderer and chat library draw cards, tables, charts, diagrams and suitable images. It changes how the whole reply is rendered rather than bolting components onto prose; when an answer does not fit, it falls back to the normal Markdown renderer. It adds roughly 14k tokens of prompt per request and grows the client bundle to about 4.6 MB (`client.js` is included in the repository and needs no separate download).
+- **Rich reply (OpenUI)** — integrates [OpenUI](https://www.openui.com). This opt-in switch beside Web search asks the model to answer with an OpenUI program, which the bundled official OpenUI renderer and chat component library draw as cards, tables, charts, diagrams and suitable images. It changes how the whole reply is rendered rather than bolting components onto prose; when an answer does not fit, it falls back to the normal Markdown renderer. It adds roughly 14k tokens of prompt per request and grows the client bundle to about 4.6 MB (`client.js` is included in the repository and needs no separate download).
 - **Markdown, formulas and files** — the plugin's own Markdown renderer draws nested lists, task lists, aligned tables, images, quotes and code with syntax highlighting (34 common languages, plus a wrap toggle), and KaTeX typesets formulas. Text attachments (up to 4 files, 64K characters each) can be added with the paperclip, dropped onto the composer, or pasted; files that are too large or unreadable are skipped with an explanation.
 - **Versions, titles and usage** — editing a sent question regenerates the replies after it while keeping the replaced question and every reply that followed as switchable versions; regenerating a reply keeps the previous answer as a version too. The same model summarizes conversation titles automatically. One quiet line under the composer shows context usage, cumulative token consumption and estimated cost, with a full breakdown on expand.
+
+### Rich reply (OpenUI) example
+
+![Rich reply example screenshot](docs/assets/rich-reply-en.png)
+
+*Figure 3: a rich reply example in the actual interface (sample data). A rich-reply message is presented as an OpenUI Card, rendered by the plugin's OpenUI renderer with KPI blocks, a bar chart and follow-up suggestions.*
 
 For detailed behaviour, configuration options and known limitations, see [docs/DETAIL.md](docs/DETAIL.md) (Chinese and English).
 
@@ -75,7 +81,7 @@ Then open **Plugins → Add plugin → Install a third-party plugin**, enter the
 
 ![ChatDSH request and data flow](docs/assets/architecture.svg)
 
-*Figure 3: request and data flow between the browser UI, the DSH host, and the configured model and search providers.*
+*Figure 4: request and data flow between the browser UI, the DSH host, and the configured model and search providers.*
 
 - **Local first** — conversation history, unsent drafts, attachments, versions kept by edit/regenerate, and display preferences such as sidebar width and the Rich reply switch live in browser `localStorage` under `dsh-chat.*` keys. The plugin does not copy them into DSH sessions and runs no server of its own; clearing site data or switching browsers removes them.
 - **Requests go only to configured providers** — chat requests go from the DSH host to the model provider configured in DSH. With web search enabled, queries go to the configured search provider and the model may fetch pages over the network. API keys stay in DSH settings; the plugin neither sends them to the browser nor stores them. Attached text files are sent with the message to the selected model provider.
