@@ -1,28 +1,66 @@
 # ChatDSH
 
-**ChatDSH** (package name `dshbetterchat`) adds a DeepSeek-web-style **Chat** page to the DeepSeek Harness (DSH) client, side by side with Agent conversations. It is an independent, unofficial plugin.
+<p align="center">
+  <img src="docs/assets/hero.svg" alt="ChatDSH — 给 DeepSeek Harness 的独立聊天模式" width="100%">
+</p>
 
-> **Unofficial project.** ChatDSH is not affiliated with, endorsed by, or sponsored by DeepSeek. The DeepSeek name and whale mark belong to their owner; the brand artwork appears here only to keep the Chat page visually consistent with the DSH client.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.0%20(source--available)-4D6BFE?style=flat-square" alt="License: MITNC-1.0 (source-available)"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/DSH-%5E0.3.0--rc.4%20%7C%7C%20%5E0.4.0--rc.1-4D6BFE?style=flat-square" alt="DSH: ^0.3.0-rc.4 || ^0.4.0-rc.1"></a>
+  <a href="https://github.com/Unders7/ChatDSH/releases/tag/v1.22.0"><img src="https://img.shields.io/badge/version-v1.22.0-4D6BFE?style=flat-square" alt="Version v1.22.0"></a>
+  <img src="https://img.shields.io/badge/unofficial-plugin-7C5CFF?style=flat-square" alt="Unofficial plugin">
+  <a href="https://github.com/Unders7/ChatDSH/stargazers"><img src="https://img.shields.io/github/stars/Unders7/ChatDSH?style=flat-square&color=4D6BFE" alt="GitHub stars"></a>
+</p>
 
-## Requirements
+<p align="center">
+  <strong>简体中文</strong> · <a href="README.en.md">English</a>
+</p>
 
-- DeepSeek Harness `^0.3.0-rc.4 || ^0.4.0-rc.1`, as declared in `engines.dsh` (developed and tested against DSH 0.4.0-rc.1).
-- A model provider configured in DSH under **Settings → Models**. Chat uses the same model catalog as Agent.
-- Optional: a web search provider configured under **Settings → Plugins → Web search and fetch** if you want web search.
+ChatDSH（包名 `dshbetterchat`）是给 **DeepSeek Harness（DSH）** 做的聊天插件：它在 DSH 客户端里加入一个与 Agent 并列的 **Chat（聊天）** 模式，像 DeepSeek 网页版一样直接和模型对话——只发送聊天消息和你在输入框里显式打开的能力，不带工具、技能或 Agent 上下文。它不占用会话树，也不是插件面板里的一个图标。
 
-Installing the prebuilt plugin needs no build step and no extra runtime dependencies. Building from source needs Node.js 18 or newer.
+> **非官方项目。** ChatDSH 与 DeepSeek 没有隶属、背书或赞助关系。DeepSeek 名称与鲸鱼标识归其所有者；界面沿用该标识只为与 DSH 客户端保持视觉一致。
 
-## Install from GitHub
+![ChatDSH 界面示意图](docs/assets/layout.svg)
 
-1. In DSH, open **Plugins → Add plugin → Install a third-party plugin**.
-2. Enter `github:Unders7/ChatDSH` (or the repository address `https://github.com/Unders7/ChatDSH`) and confirm. To pin this release, use `github:Unders7/ChatDSH#v1.22.0`.
-3. Open a new session. The sidebar now shows an **Agent | Chat** switch above New Session; choose **Chat**.
+*图 1：界面示意图（非截图），实际界面会跟随 DSH 主题与平台变化。① Agent / Chat 模式切换 ② 可搜索、重命名、置顶和删除的本地历史 ③ 模型选择 ④ 深度思考档位 ⑤ 联网搜索 ⑥ 富回答（OpenUI） ⑦ 编辑 / 重新生成并保留版本 ⑧ 轮次导航。*
 
-The built `client.js` is committed, so the install does not run the source build. Install a newer spec the same way to update; Git installations are not updated automatically.
+[功能亮点](#功能亮点) · [安装](#安装) · [工作原理与隐私](#工作原理与隐私) · [开发与构建](#开发与构建) · [许可](#许可)
 
-### Install from a local checkout
+## 功能亮点
 
-If you want to build or modify the plugin:
+![深度思考、联网搜索、富回答功能示意](docs/assets/features.svg)
+
+*图 2：三个核心能力——按对话调整的深度思考档位、由模型决定的联网搜索与编号引用、以及可选的 OpenUI 富回答。*
+
+- **独立的 Chat 模式** — 侧边栏 New Session 上方和 Chat 页面左栏顶部都有 `Agent | Chat` 切换。选择 Chat 会打开 Chat 主面板并收起 Agent 侧栏；选择 Agent 或任意会话会回到原来的界面，并恢复 Agent 侧栏进入 Chat 前的展开/收起状态。整个过程是 DSH 自己的面板切换，没有弹窗，也不会多出一个会话。
+- **和 Agent 一样的双栏骨架** — Chat 左栏是品牌区、模式切换、新会话、搜索框和按日期分组的本地历史，右栏是对话标题、模型选择、消息流和输入框。左栏可拖动调宽（220–460px，默认 280px），也可收起；对话区始终保留至少 360px。宽度和收起状态会记住。鼠标移入或键盘聚焦历史行时可以原地重命名、置顶或删除。
+- **模型配置共用** — Chat 直接使用 Agent 的模型目录，所以在 **设置 → 模型** 里配置一次即可；不同提供商和模型可以同时使用。每个对话保留自己的思考档位、联网搜索和富回答开关。
+- **深度思考** — 输入框下方有一个档位滑动条，覆盖模型声明的全部档位（官方 DeepSeek 模型是 关闭 / 低 / 高 / 最高）。新对话默认开启并处于 **高**。模型思考时折叠区默认展开，收起后显示最新一段思考的首行预览；答案开始后折叠为一行思考耗时，可随时重新打开。
+- **联网搜索** — 新对话默认打开，也可按对话关闭。打开后模型在 `web_search` 和 `web_fetch` 两个工具之间自行决定搜不搜、换什么词、读哪些网页；来源按 URL 去重并在整个回答里稳定编号，答复下方有可展开的来源列表，并给真正被引用的来源标上 **Cited**。检索词、正在阅读的站点和来源数量会实时显示。
+- **富回答（OpenUI）** — 输入框旁的可选开关。打开后会要求模型用 OpenUI 程序回答，由官方渲染器和官方 chat 库画出卡片、表格、图表、图示和合适的图片。这是整轮回答的渲染方式，不是额外拼接的组件；不适合时仍会退回普通 Markdown 渲染。它会增加约 14k token 的请求提示词，并让前端包体增大到约 4.6 MB（`client.js` 已内置，不需要另行下载）。
+- **Markdown、公式与文件** — 插件自带 Markdown 渲染器：嵌套列表、任务列表、带对齐的表格、图片、引用、代码高亮（34 种常用语言，带换行开关）以及 KaTeX 公式。可附加文本文件（最多 4 个、每个 64K 字符），支持拖拽和粘贴到输入框，超出限制时会说明原因。
+- **版本、标题与用量** — 编辑已发送的问题会重新生成后续回答，旧问题和旧回答作为可切换版本保留；重新生成回答也会保留上一版。标题由同一模型自动概括。输入框下方用一行显示上下文占用、累计 token 消耗和预估花费，展开可看完整明细。
+
+更细的行为、配置项和已知限制见 [docs/DETAIL.md](docs/DETAIL.md)（中英双语）。
+
+## 安装
+
+### 要求
+
+- DeepSeek Harness `^0.3.0-rc.4 || ^0.4.0-rc.1`（写在 `engines.dsh` 中；当前按 DSH 0.4.0-rc.1 开发和测试）。
+- 在 DSH 的 **设置 → 模型** 里配置好至少一个模型提供商。
+- 可选：在 **设置 → 插件 → Web search and fetch** 里配置检索提供商，否则联网搜索无法返回结果。
+- 从 GitHub 安装不需要 Node.js 和构建步骤；从源码构建需要 Node.js 18 或更新版本。
+
+### 从 GitHub 安装
+
+1. 在 DSH 中打开 **插件 → 添加插件 → 安装第三方插件**。
+2. 输入 `github:Unders7/ChatDSH`（或仓库地址 `https://github.com/Unders7/ChatDSH`）并确认。要固定到本版本，使用 `github:Unders7/ChatDSH#v1.22.0`。
+3. 新开或刷新一个会话。侧边栏 New Session 上方会出现 **Agent | Chat** 切换，选择 **聊天** 即可进入。
+
+仓库已经包含构建好的 `client.js`，安装时不会运行源码构建。更新时按同样的方式安装新的版本规格；通过 Git 安装的副本不会自动更新。
+
+### 从本地仓库安装
 
 ```bash
 git clone https://github.com/Unders7/ChatDSH.git
@@ -31,63 +69,51 @@ npm ci
 node build-vendor.mjs && node build.mjs --assemble
 ```
 
-Then open **Plugins → Add plugin → Install a third-party plugin**, enter the absolute path of the checkout, and confirm. DSH links this directory into its profile, so keep it in place: moving or deleting it breaks the plugin. `node_modules` is only needed for rebuilding.
+然后在 DSH 中打开 **插件 → 添加插件 → 安装第三方插件**，输入这个目录的绝对路径并确认。DSH 会把这个目录链接进 profile：不要移动或删除它，否则插件会失效。`node_modules` 只在重新构建时需要。
 
-## Features
+## 工作原理与隐私
 
-- **Entry** — a first-class **Agent / Chat** mode switch above New Session in the sidebar, and the same switch at the top of Chat's own left column. Chat is not one of the plugin panel icons and no longer sits with Plugins/Schedules. Selecting Chat opens the Chat main panel and collapses the Agent column; selecting Agent (or any Agent session) returns and restores the column to the state it had before Chat. Switching is the frame's own panel switch — no overlay, no second window, no session created.
-- **Layout** — Chat uses the same two-column shell as Agent: the left column carries the DeepSeek brand lockup, the mode switch, New session and the grouped history; the main column carries the conversation title, model picker, transcript and composer. The page therefore reads as another mode of the same app rather than a separate page.
-- **Brand** — the official DeepSeek whale and the official `deepseek` wordmark lead the left column: the same mark the DSH shell draws in its own brand row and favicon, and the same nine vector letterforms the Agent sidebar's wordmark is drawn from (not the name set in the UI font), followed by a small tag for the current mode, which stays at every column width — the narrowest 220px column still holds mark, wordmark and tag. The row carries the Agent sidebar's own geometry — a 6px top inset, a 40px row under the Windows titlebar, a 40px macOS titlebar reserve above the row, mark and wordmark 5px apart, 6px to the next row — so the whale, the mode switch and New session land level with the Agent column's whale, switch and New Session, and on macOS the lockup clears the native window buttons. The lockup is also a New session shortcut, exactly as the shell's brand row is a New Session shortcut: the pointer is its only affordance, it is a sibling of the collapse toggle rather than its parent, and it lives in its own row above the mode switch, so it can neither overlap nor double-fire the New session button; in a blank new chat it only focuses the composer. The empty state leads its greeting with the same whale on the headline line, following the same composition as DSH's own New Session hero, and every assistant avatar carries it too; a DeepSeek route in the model picker is marked with it as well, so Chat reads as DeepSeek's own surface inside the harness. The brand row and the hero fish inherit the surrounding text color in both themes; only the avatars and the model-picker trigger take the brand blue.
-- **Visual system** — one type and spacing rhythm (15px body, 1.78 answer leading, a 28px empty-state title, and a fluid reading column up to 1200px whose edges line up with the composer card, so the left column's width and the window size change how much transcript and rich content is visible), a restrained accent system built on the host's business blue with a low-saturation violet used only in decorative gradients, and motion tokens shared by message entry, history selection, popovers, the composer focus lift and streaming indicators. Every animation and transition is scoped to the Chat page and turns off under `prefers-reduced-motion`.
-- **Resizable and collapsible column** — the left column's edge is a splitter: drag it to any width the page can hold, between 220 and 460px (the conversation always keeps 360px, so a narrow page lowers the maximum too), or focus it and use ←/→ (16px, 48px with Shift) and Home/End; double-click resets it to 280px. What is drawn, what the arrows move, what the splitter announces and what a finished drag stores are one value: a page that cannot hold the column makes it give way while keeping the stored width, and dragging on such a squeezed page stores the narrower width you see. The toggle at the column's top right collapses it; whenever the column is absent — collapsed, or stepped aside because the page is too narrow — the conversation header leads with New chat and Agent, plus an expand control while it was collapsed (a stepped-aside column returns by itself when the page widens). Width and collapsed state persist in `localStorage` (`dsh-chat.layout.v1`).
-- **Models** — taken from the Agent's shared `remote.models.catalog()`, so one configuration under Settings → Models serves both.
-- **Deep thinking** — one button in the composer names the feature and shows the level it is on; clicking it opens a mini panel whose thick slider covers every level the model declares, with **Off** as the leftmost stop (Off, Low, High, Max for the bundled DeepSeek models). The thumb and fill follow a drag continuously and snap to the nearest stop on release; keyboard changes animate between stops. Turning thinking off is therefore a stop on the same slider, not a second switch. Every new chat starts with thinking on at **High**, and each conversation keeps its own level. The control lives next to Web search, under the input, instead of in the header. While the model thinks, the reasoning block opens; folding it shows a one-line live preview of the latest completed paragraph. When the answer starts it folds to a compact header with the measured thinking time (`Thought for 12s`), and can be reopened at any time. Adapter `<signature>` metadata is filtered out rather than shown as text. On web-search turns the thinking language follows the conversation: the English tool prompt is bracketed at both ends with the same rule — "think in the language the user wrote in", naming Chinese, English, and Japanese as examples — and the model applies it from the user's message. There is no language detection or per-language branch; the wording is concrete because the abstract rule alone is ignored in tool mode.
-- **Web search** — an opt-in capability, not a fixed pipeline. New chats start with it **on** (per-conversation, toggleable). Turning it on lends the model the `web_search` and `web_fetch` tools for that reply; the model decides whether to search, what to search, how often, and which pages to read, so a question that needs no web access is answered directly. Sources are merged, deduplicated, and numbered (`[n]`) across every tool call; each query asks the provider for at most `resultsPerQuery` results, and repeating a query inside one reply reuses its existing citations instead of searching again. Progress is visible as it happens — the actual queries, the site being read, and the growing source count — and the finished reply shows an expandable **source list** with the queries used, each source's domain and date, and a **cited** badge for the sources the answer actually references. `【1】`/`[1]` markers become clickable links. A URL that already failed in this reply is not retried by the tool (including a print/report URL variant), page reads are capped by `maxFetches`, and once tools are withdrawn for the final answer a tool call written as text is ignored rather than executed. A model stream that sends nothing for `streamIdleMs` is aborted and retried; a reasoning-only finish is asked again for a tool-free final answer. If that is still empty, a fresh no-tools answer is built from the gathered evidence, and an error is shown if it remains empty.
-- **Rich reply** — an opt-in switch beside Web search asks the model for an [OpenUI](https://www.openui.com) program and draws it with the official renderer and the official **chat library**: root `Card`, 84 components including `FollowUpBlock`, `SectionBlock` and `ListBlock`, plus the plugin's own `Diagram` for compact flow and architecture diagrams. A compact diagram keeps its natural size and only shrinks in a narrower column, and its canvas is measured from the nodes, edges and edge labels together so loop edges are not clipped. Each rich reply is one Card: a short answer is a short Card rather than a separate prose mode, and a plain-text reply or a program the renderer cannot root still falls back through the normal Markdown renderer or the compact retry block. Web search can stay on: the model cites the sources it used as markdown links inside a text component (`[1](https://…)`), which the library's own markdown renderer draws as clickable links, and the source list below the reply still badges the cited ones. A fetched page also hands the model up to eight ranked content-image candidates with their alt text, caption and section, so a rich answer can put one or two relevant images beside the content they illustrate when that genuinely helps; the prompt encourages images only where they fit, never on every turn, and never copies the image URLs from its examples. Collapsible sections (`Accordion`) are drawn by the plugin's own replacement for the stock component, so every section — including the first — folds away and stays folded. Rich replies saved before the chat-library switch keep rendering with the general-purpose library, so history does not break. The choice is remembered for new chats. This feature costs roughly 14k tokens of system prompt per request and the client bundle is ~4.6 MB (of which about 0.36 MB is KaTeX's stylesheet and fonts and about 0.13 MB the syntax-highlighting grammars); see `docs/DETAIL.md` for the trade-offs.
-- **Markdown answers** — the plain-text renderer is the plugin's own: nested lists of either kind, task lists, tables with column alignment, images (`http(s)` only, with the alt text shown when one fails to load), bare URLs as links, `**bold**`, `*italic*`, `~~strike~~`, block quotes, rules, headings, and fenced code with **syntax highlighting** (34 common languages) and a **wrap** toggle beside Copy. Formulas are typeset with **KaTeX** (`$…$` inline, `$$…$$` as a block). A `【n】`/`[n]` citation is a link to its source and shows a small card (title, domain, date, snippet) on hover or focus. While an answer streams, everything before the last blank line is parsed once and reused, so only the growing tail is re-parsed; an unfinished code fence or formula stays a code block until it closes.
-- **Leaked tool-call markup** — DeepSeek sometimes writes its native DSML tool-call grammar into the reply text (`<｜｜DSML｜｜ calls>…`) instead of a structured call, which used to stop the reply on raw markup. The web-tool loop now recovers a complete block whose calls name `web_search` or `web_fetch`, executes them and lets the model continue; a truncated block is hidden and, when no answer text was shown, the turn is retried without tools. The raw markup is never kept as the answer, and a reply saved by an earlier build is cleaned when the conversation opens with a note to resend the question. Fenced examples and other tool names stay prose.
-- **File upload** — opt-in text attachments (up to 4 files, 64K characters each) folded into the current turn; the paperclip sits inside the composer, immediately left of Send, and files can also be **dropped onto the composer or pasted**. Nothing is dropped in silence: a file that is not text, empty, unreadable or larger than 2 MB is skipped with a line saying so, and a longer file is cut to 64K characters with a note. The composer shows an estimated token count for the message being written once it is long or has attachments, and Send explains why it is disabled (no model, nothing to send, files still being read). A message with only attachments and no text can be sent.
-- **Conversations list** — the local history on the left starts with a full-width **New session** button — the shell's own wording, glyph and arrangement, in Chat's ink — followed by a **search box** (title and message text, with the matching line shown under the title), and is grouped by last activity (Pinned, Today, Yesterday, Previous 7 days, Earlier); each row can be **renamed** in place (a name you choose is never replaced by the model), pinned to stay on top, or deleted. An untouched new chat is only a draft: it is not added to the list until its first message is sent, and clicking New session (or the brand lockup) while viewing an old conversation returns to that same draft instead of leaving another empty entry. The draft keeps what was typed into it — leaving it and coming back, by either route or after a reload, shows the same half-written message and switches — and only sending it starts a fresh one. Pinning, renaming and deletion persist with the conversation. At rest each row uses its full width; hovering it (or moving keyboard focus into it) reveals the rename, pin and delete actions in flow, narrows the text cell, and marquees the clipped title while the smaller preview line below just clips. Leaving restores the ellipsis at the start. Touch devices keep the actions visible.
-- **Turn rail** — from the second turn on, a slim rail on the left of the transcript gives every user turn one tick, at the same 10px pitch as the Agent view's own turn rail. The turn at the top of the viewport — or, at the bottom, the newest turn — is drawn wider and inked; hovering or focusing a tick shows its number and the first line of the question that opened it, and clicking it — or focusing the rail and using ↑/↓, Home/End — brings that turn to the top (the last turn stops at the bottom). The ladder scrolls inside itself with faded ends when a conversation has more turns than fit, centers the active tick whenever the active turn changes unless the pointer is on the rail, and, whenever it is present, the scroll area and composer reserve a small left gutter for it, so the ticks never cover the reading column and the composer keeps the same edges. It is navigation only: it never edits the conversation.
-- **Edit and resend, with versions** — rewrite a sent user message in place and regenerate from it; the replaced question and every reply that followed it are kept as the previous version, and a `‹ 1/2 ›` switcher under the question flips between them. Switching restores that version's answer and any later turns without asking the model again, is disabled while a reply streams, and survives a reload.
-- **Regenerate, with versions** — ask again for the newest reply and the answer it replaces stays available as a version, with the same `‹ 1/2 ›` switcher under the reply. Switching restores that answer's text, reasoning, sources and usage without another request. Edits and regenerations compose: each question version keeps the answer versions that belonged to it, and both switchers can be used at once.
-- **Titles** — after the first exchange the same model summarizes the conversation into a short topic phrase; older conversations are named when opened. The title request's usage is included in the conversation's consumption total.
-- **Context, usage and cost** — one quiet line under the composer: a ring for how much of the model's context window the active version occupies, the conversation's cumulative token consumption and estimated cost. Expanding the line shows the full breakdown (uncached input / cache hit / cache write / output / reasoning tokens, cache hit rate, total, model and title call counts, and unpriced routes), and marks estimated context before the provider reports usage. Consumption counts every model call the chat actually made — all web-search steps and retries, rich-reply plain-text retries, old versions kept by regenerate/edit, and title requests — while the ring stays on the active version.
-- **Host routes** — `/api/dsh-chat.catalog` (model details, context windows), `/api/dsh-chat.stream` (Server-Sent Events over `ctx.llm.stream`), `/api/dsh-chat.title` (one short title completion) and `/api/dsh-chat.diag` (client crash reports), all on the authenticated `ctx.connection.fetch` registry.
+![ChatDSH 请求与数据流](docs/assets/architecture.svg)
 
-- **While a reply streams** — Enter is a newline (the next message cannot be sent yet) and the placeholder says so; Escape or the send button stops the reply, which then shows as stopped. The composer, every popover (model, thinking level, usage) and the citation card all close with Escape or an outside click, and keyboard navigation keeps the highlighted model in view.
-- **Accessibility and contrast** — the transcript is a named, focusable region; each message is an article labelled with who wrote it and is a keyboard stop that reveals its actions; a short status line is announced when a reply starts, ends, stops or fails; the mode switch hands focus to the surface it switches to. Small text meets AA contrast in the light theme, the composer's focus ring is a solid accent, pointer targets are at least 20px, and forced-colours, `prefers-contrast` and print have their own rules.
-- **Performance** — the 3.4 MB renderer and its stylesheet are compiled and loaded the first time the Chat page opens, not at app start; message rows are memoized so a streamed chunk re-renders only the row it belongs to; the draft lives in the composer and in its own small storage entry, so a keystroke neither re-renders the transcript nor rewrites the history; usage figures, the turn rail and the history list recompute only when what they show changes; and the turn rail finds the visible turn by bisection instead of measuring every turn.
+*图 3：浏览器界面、DSH 宿主和模型/检索服务商之间的请求与数据流。*
 
-Requests carry only the chat messages plus whatever the composer has enabled (a new chat starts with deep thinking at High and web search on). The plugin registers no tools or skills of its own.
+- **本地优先** — 对话历史、未发送的草稿、附件、编辑/重新生成产生的版本，以及侧栏宽度、富回答开关等显示偏好，都保存在浏览器的 `localStorage`（`dsh-chat.*`）里。插件不会把它们写进 DSH 会话，也没有自己的服务端；清除站点数据或换一个浏览器就会丢失。
+- **请求只发往已配置的服务商** — 聊天请求由 DSH 宿主发往你在 DSH 中配置的模型提供商；启用联网搜索时，检索词发往你配置的检索提供商，模型可能继续抓取网页。API Key 留在 DSH 设置中，插件既不会把它发给浏览器，也不会自己保存。附件文本会随消息发给所选模型提供商。
+- **没有遥测** — 插件没有分析或统计上报。客户端错误报告写入 DSH 宿主日志；只有在插件配置里显式设置 `diagLog` 路径时，才会额外追加到那个文件。
+- **宿主路由** — `/api/dsh-chat.catalog`、`/api/dsh-chat.stream`、`/api/dsh-chat.title`、`/api/dsh-chat.diag` 都注册在带认证的 `ctx.connection.fetch` 上，不使用匿名接口。聊天请求只携带当前对话的消息和本轮打开的能力；插件不注册任何 Agent 工具或技能。
 
-## Data and privacy
+## 开发与构建
 
-- Conversation history, drafts, attachments, edit and regenerate versions, and display preferences (such as the Chat column layout and the Rich reply switch) are stored in the browser's `localStorage` under `dsh-chat.*` keys. The plugin does not copy them into DSH sessions or a project server; clearing site data or using another browser removes them.
-- Chat requests go from the DSH host to the model provider configured in DSH. With web search enabled, queries go to the web search provider configured in DSH, and the model may fetch pages over the network. API keys stay in DSH settings; the plugin neither sends them to the browser nor stores them. Attached text files are sent with the message to the selected model provider.
-- The plugin has no analytics or telemetry. Client error reports go to the DSH host log; if you set a `diagLog` path in the plugin configuration, they are also appended to that file.
-
-## License
-
-ChatDSH is **source-available**, not OSI open source, under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). Its MIT grant excludes the parties and uses defined in Section 2; the full terms are in [LICENSE](LICENSE). Copyright (c) 2026 unders7.
-
-The browser bundle includes third-party components under their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). React and React DOM come from the DSH host and are not bundled here.
-
-## Building
-
-`client.js` is generated, not edited by hand: `client.src.js` is the plugin source, `vendor-entry.js` is the OpenUI renderer + component-library entry (the official chat library for new replies plus the general-purpose library for replies saved before the switch, each with `Accordion` replaced and the plugin's `Diagram` component added; it also exports KaTeX and highlight.js with 34 grammars for the plugin's own Markdown answers), `diagram.js` holds that component's layout and SVG drawing, and `build.mjs` inlines the vendored bundle, the library stylesheet and KaTeX's stylesheet (with its woff2 fonts as data URLs) into the single module the client loader expects. The vendored bundle is wrapped in a function, so it is compiled and evaluated the first time the Chat page opens rather than when the app starts.
+`client.js` 是生成文件，不要手改。`client.src.js` 是插件源码，`vendor-entry.js` 是 OpenUI 渲染器和组件库入口（新版回答使用官方 chat 库，旧版回答继续使用通用库；两者都把 `Accordion` 换成插件自己的实现，并加入 `Diagram` 组件），`diagram.js` 负责该组件的布局与 SVG 绘制，`build.mjs` 再把 vendor 包、组件库样式和 KaTeX 样式（连同 woff2 字体）内联成单个模块。`client.js` 已提交进仓库。
 
 ```bash
 npm ci
-npm run build          # node build.mjs
+node build-vendor.mjs && node build.mjs --assemble   # 受限沙箱里也可用
+npm test                                             # DSML 解析与集成测试
 ```
 
-Under the confined sandbox esbuild's JavaScript API cannot spawn its service process; build the vendor step with the binary instead, then assemble:
+在普通终端中也可以直接运行 `npm run build`；如果 esbuild 的 JavaScript API 无法启动服务进程，就用上面的两步构建，先由 `build-vendor.mjs` 生成 `vendor.bundle.cjs`，再由 `build.mjs --assemble` 组装。
 
-```bash
-node build-vendor.mjs && node build.mjs --assemble
-```
+| 路径 | 作用 |
+|---|---|
+| `client.src.js` / `client.js` | 浏览器端源码 / 构建后的单文件 bundle |
+| `index.js` | Host 路由、模型目录与流式对话 |
+| `search.js` / `dsml.js` | 联网搜索与网页读取、DSML 工具调用解析 |
+| `vendor-entry.js` / `diagram.js` | OpenUI 富回答入口与 Diagram 组件 |
+| `build.mjs` / `build-vendor.mjs` | 内联、组装与跨平台 esbuild 查找 |
+| [docs/DETAIL.md](docs/DETAIL.md) | 详细功能、配置和限制（中英双语） |
+| [tools/gen-notices.mjs](tools/gen-notices.mjs) | 从 esbuild metafile 生成第三方声明 |
 
-`vendor.bundle.cjs` is the intermediate esbuild output; React and React DOM stay external and come from the host's own `dsh-client-ui-react` module row, so the renderer draws into the same React tree (and no React 18 DOM copy is bundled against a React 19 host). The OpenUI library and its Radix/d3 dependencies are bundled.
+问题反馈和功能建议请使用 [GitHub Issues](https://github.com/Unders7/ChatDSH/issues)。
 
-See `docs/DETAIL.md` for usage and limitations.
+## 许可
+
+ChatDSH 采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)，属于 **source-available**，不是 OSI 意义上的开源许可证：MIT 授权不适用于该许可证第 2 节定义的排除方和用途，完整条款以 [LICENSE](LICENSE) 为准。版权行为 `Copyright (c) 2026 unders7`。
+
+浏览器 bundle 中包含的第三方组件仍按各自许可证分发，完整清单和许可文本见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。React 和 React DOM 由 DSH 宿主提供，不包含在本仓库的 bundle 中。
+
+---
+
+<p align="center">
+  Made for <a href="https://github.com/Unders7/ChatDSH">DeepSeek Harness</a> · <a href="https://github.com/Unders7/ChatDSH">github.com/Unders7/ChatDSH</a>
+</p>

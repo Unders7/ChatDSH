@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">ChatDSH feature highlights</title>
+  <desc id="desc">Three cards: deep thinking with an effort slider, web search with numbered cited sources, and rich replies drawn as OpenUI cards.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F9FF"/>
+      <stop offset="1" stop-color="#EEF3FD"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4D6BFE"/>
+      <stop offset="1" stop-color="#7C5CFF"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#4D6BFE"/>
+      <stop offset="1" stop-color="#8B9BFF"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="440" rx="28" fill="url(#bg)"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <!-- Card 1: Deep thinking -->
+    <rect x="48" y="32" width="352" height="376" rx="20" fill="#FFFFFF" stroke="#DCE4F5" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <circle cx="96" cy="80" r="24" fill="#EEF2FF"/>
+    <path d="M96 64l4.5 11.5L112 80l-11.5 4.5L96 96l-4.5-11.5L80 80l11.5-4.5z" fill="#4D6BFE"/>
+    <text x="132" y="78" font-size="24" font-weight="800" fill="#0F172A">Deep thinking</text>
+    <text x="132" y="103" font-size="15" fill="#64748B">深度思考</text>
+
+    <rect x="76" y="150" width="296" height="10" rx="5" fill="#E2E8F0"/>
+    <rect x="76" y="150" width="190" height="10" rx="5" fill="url(#blue)"/>
+    <circle cx="266" cy="155" r="14" fill="#FFFFFF" stroke="#4D6BFE" stroke-width="4"/>
+    <g font-size="13" fill="#94A3B8" text-anchor="middle">
+      <text x="84" y="186">Off</text>
+      <text x="148" y="186">Low</text>
+      <text x="228" y="186" font-weight="800" fill="#4D6BFE">High</text>
+      <text x="320" y="186">Max</text>
+    </g>
+
+    <rect x="76" y="202" width="296" height="60" rx="12" fill="#F8FAFF" stroke="#E0E7FF" stroke-width="1.2"/>
+    <text x="92" y="228" font-size="13" font-weight="700" fill="#4D6BFE">Thought for 12s</text>
+    <path d="M340 218l4 4 4-4" fill="none" stroke="#4D6BFE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="92" y="248" font-size="12" fill="#94A3B8">Folds to a header when the answer starts</text>
+
+    <g font-size="14" fill="#475569">
+      <circle cx="84" cy="296" r="4" fill="#4D6BFE"/>
+      <text x="98" y="301">Per-conversation effort level</text>
+      <circle cx="84" cy="326" r="4" fill="#4D6BFE"/>
+      <text x="98" y="331">Off, Low, High, Max where supported</text>
+      <circle cx="84" cy="356" r="4" fill="#4D6BFE"/>
+      <text x="98" y="361">New chats start at High</text>
+    </g>
+
+    <!-- Card 2: Web search -->
+    <rect x="424" y="32" width="352" height="376" rx="20" fill="#FFFFFF" stroke="#DCE4F5" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <circle cx="472" cy="80" r="24" fill="#EEF2FF"/>
+    <circle cx="469" cy="77" r="7" fill="none" stroke="#4D6BFE" stroke-width="2.2"/>
+    <path d="M474 82l6 6" stroke="#4D6BFE" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="508" y="78" font-size="24" font-weight="800" fill="#0F172A">Web search</text>
+    <text x="508" y="103" font-size="15" fill="#64748B">联网搜索</text>
+
+    <rect x="452" y="138" width="296" height="38" rx="19" fill="#F8FAFF" stroke="#DCE4F5" stroke-width="1.2"/>
+    <circle cx="472" cy="157" r="4.5" fill="none" stroke="#4D6BFE" stroke-width="1.8"/>
+    <path d="M476 161l3.5 3.5" stroke="#4D6BFE" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="490" y="162" font-size="14" fill="#334155">market size 2026</text>
+    <rect x="670" y="145" width="62" height="24" rx="12" fill="#EEF2FF"/>
+    <text x="701" y="161" text-anchor="middle" font-size="11" font-weight="700" fill="#4D6BFE">web_search</text>
+
+    <g>
+      <rect x="452" y="190" width="296" height="34" rx="10" fill="#F8FAFF" stroke="#E2E8F0" stroke-width="1"/>
+      <rect x="464" y="197" width="26" height="20" rx="6" fill="#EEF2FF"/>
+      <text x="477" y="211" text-anchor="middle" font-size="11" font-weight="800" fill="#4D6BFE">1</text>
+      <text x="500" y="211" font-size="13" fill="#334155">marketwatch.example</text>
+      <rect x="678" y="197" width="56" height="20" rx="10" fill="#DCFCE7"/>
+      <text x="706" y="211" text-anchor="middle" font-size="11" font-weight="700" fill="#15803D">Cited</text>
+
+      <rect x="452" y="230" width="296" height="34" rx="10" fill="#F8FAFF" stroke="#E2E8F0" stroke-width="1"/>
+      <rect x="464" y="237" width="26" height="20" rx="6" fill="#EEF2FF"/>
+      <text x="477" y="251" text-anchor="middle" font-size="11" font-weight="800" fill="#4D6BFE">2</text>
+      <text x="500" y="251" font-size="13" fill="#334155">news.example</text>
+      <rect x="678" y="237" width="56" height="20" rx="10" fill="#DCFCE7"/>
+      <text x="706" y="251" text-anchor="middle" font-size="11" font-weight="700" fill="#15803D">Cited</text>
+
+      <rect x="452" y="270" width="296" height="34" rx="10" fill="#F8FAFF" stroke="#E2E8F0" stroke-width="1"/>
+      <rect x="464" y="277" width="26" height="20" rx="6" fill="#EEF2FF"/>
+      <text x="477" y="291" text-anchor="middle" font-size="11" font-weight="800" fill="#4D6BFE">3</text>
+      <text x="500" y="291" font-size="13" fill="#334155">docs.example</text>
+      <rect x="678" y="277" width="56" height="20" rx="10" fill="#F1F5F9"/>
+      <text x="706" y="291" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">Source</text>
+    </g>
+
+    <g font-size="14" fill="#475569">
+      <circle cx="460" cy="334" r="4" fill="#4D6BFE"/>
+      <text x="474" y="339">The model decides whether to search</text>
+      <circle cx="460" cy="364" r="4" fill="#4D6BFE"/>
+      <text x="474" y="369">web_search + web_fetch, sources numbered</text>
+      <text x="452" y="395" font-size="12" fill="#94A3B8">Queries and pages are bounded by config.</text>
+    </g>
+
+    <!-- Card 3: Rich reply -->
+    <rect x="800" y="32" width="352" height="376" rx="20" fill="#FFFFFF" stroke="#DCE4F5" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <circle cx="848" cy="80" r="24" fill="#EEF2FF"/>
+    <rect x="836" y="68" width="24" height="24" rx="5" fill="none" stroke="#4D6BFE" stroke-width="1.8"/>
+    <rect x="842" y="81" width="4" height="6" rx="1" fill="#4D6BFE"/>
+    <rect x="848" y="77" width="4" height="10" rx="1" fill="#4D6BFE"/>
+    <rect x="854" y="73" width="4" height="14" rx="1" fill="#4D6BFE"/>
+    <text x="884" y="78" font-size="24" font-weight="800" fill="#0F172A">Rich reply</text>
+    <text x="884" y="103" font-size="15" fill="#64748B">富回答</text>
+
+    <rect x="828" y="138" width="296" height="146" rx="14" fill="#F8FAFF" stroke="#DCE4F5" stroke-width="1.2"/>
+    <text x="846" y="164" font-size="14" font-weight="700" fill="#334155">Q3 overview</text>
+    <rect x="994" y="150" width="112" height="22" rx="11" fill="#EEF2FF"/>
+    <text x="1050" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#4D6BFE">OpenUI Card</text>
+    <g>
+      <rect x="852" y="222" width="34" height="40" rx="6" fill="#4D6BFE"/>
+      <rect x="900" y="198" width="34" height="64" rx="6" fill="url(#bar)"/>
+      <rect x="948" y="210" width="34" height="52" rx="6" fill="#8B9BFF"/>
+      <rect x="996" y="186" width="34" height="76" rx="6" fill="#7C5CFF"/>
+      <rect x="1044" y="204" width="34" height="58" rx="6" fill="#A5B4FC"/>
+    </g>
+    <line x1="846" y1="266" x2="1104" y2="266" stroke="#DCE4F5" stroke-width="1.5"/>
+    <text x="846" y="280" font-size="10" fill="#94A3B8">Q1</text>
+    <text x="894" y="280" font-size="10" fill="#94A3B8">Q2</text>
+    <text x="942" y="280" font-size="10" fill="#94A3B8">Q3</text>
+    <text x="990" y="280" font-size="10" fill="#94A3B8">Q4</text>
+    <text x="1038" y="280" font-size="10" fill="#94A3B8">Q5</text>
+
+    <g font-size="14" fill="#475569">
+      <circle cx="836" cy="318" r="4" fill="#4D6BFE"/>
+      <text x="850" y="323">Cards, tables, charts and diagrams</text>
+      <circle cx="836" cy="348" r="4" fill="#4D6BFE"/>
+      <text x="850" y="353">Images from fetched pages when useful</text>
+      <text x="828" y="382" font-size="12" fill="#94A3B8">Opt-in per reply; Markdown stays the fallback.</text>
+      <text x="828" y="398" font-size="12" fill="#94A3B8">About 14k extra prompt tokens per request.</text>
+    </g>
+  </g>
+</svg>

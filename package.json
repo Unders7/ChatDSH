@@ -45,6 +45,7 @@
     "docs",
     "icon.svg",
     "README.md",
+    "README.en.md",
     "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
